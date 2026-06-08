@@ -21,12 +21,12 @@ The C/C++test AI Agent skills used in this project are taken from the [parasoft/
 The CI/CD pipeline requires a GitHub self-hosted runner configured and connected to the repository. The runner must have the following components available:
 
 - **Parasoft C/C++test Standard** — installed, configured, and licensed
-  - Expected installation path: `/opt/parasoft/cpptest`
+  - Expected installation path: defined by the `$CPPTEST_STD` environment variable
   - The following directories should be on `$PATH` so that `cpptestcli` and `cpptesttrace` are accessible to the pipeline:
-    - `/opt/parasoft/cpptest`
-    - `/opt/parasoft/cpptest/bin`
+    - `$CPPTEST_STD`
+    - `$CPPTEST_STD/bin`
 - **GitHub CLI** - installed
-- **AI coding agent** — OpenAI Codex CLI, authorized and ready to use
+- **AI coding agent** — GitHub Copilot CLI, authorized and ready to use
 - **C/C++ toolchain** — GNU GCC compiler and `make` build tool
 
 > **Note:** If your C/C++test installation path or AI agent setup differs from the defaults, update the configuration in [.github/workflows/cpptest-autofix-github.yml](.github/workflows/cpptest-autofix-github.yml), [.github/workflows/cpptest-agent-run.sh](.github/workflows/cpptest-agent-run.sh), and [cpptest-analyze.sh](cpptest-analyze.sh) accordingly.

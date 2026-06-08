@@ -41,6 +41,13 @@ jobs:
     # - name: Build project (optional)
     #   run: cmake --build .build
 
+    # Prepends C/C++test Standard to PATH so that cpptesttrace and cpptestcli from Standard
+    # are found before any other C/C++test installation (e.g. Professional) on the runner.
+    - name: Set up C/C++test Standard path
+      run: |
+        echo "$CPPTEST_STD" >> $GITHUB_PATH
+        echo "$CPPTEST_STD/bin" >> $GITHUB_PATH
+
     # Builds your Makefile project with C/C++test trace to generate the input file for analysis.
     - name: Build project
       run: cpptesttrace make clean all
